@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Roadmap Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-top">
+      <div class="header-brand">
+        <span class="header-icon">⬡</span>
+        <div>
+          <h1 class="header-title">Cybersecurity Roadmap Tracker</h1>
+          <p class="header-goal" id="header-goal">Security Engineer Intern / Junior Security Engineer</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" id="btn-collapse-all">Collapse All</button>
+        <button class="btn btn-secondary btn-sm" id="btn-expand-all">Expand All</button>
+        <button class="btn btn-primary btn-sm" id="btn-admin-open">Admin Panel</button>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="header-stat">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="header-level">1</span>
+      </div>
+      <div class="header-stat">
+        <span class="stat-label">XP</span>
+        <span class="stat-value" id="header-xp">0</span>
+      </div>
+      <div class="header-stat">
+        <span class="stat-label">Progress</span>
+        <span class="stat-value" id="header-progress">0%</span>
+      </div>
+      <div class="header-stat">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value" id="header-remaining">0h</span>
+      </div>
+    </div>
+    <div class="header-progress-bar">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="header-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section-label">Navigation</div>
+      <nav id="sidebar-nav"></nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-label">Tools</div>
+      <div class="sidebar-tools">
+        <button class="btn btn-secondary btn-sm full-width" id="btn-export-progress">Export Progress</button>
+        <button class="btn btn-secondary btn-sm full-width" id="btn-import-progress">Import Progress</button>
+        <label id="import-progress-label" style="display:none">
+          <input type="file" id="import-progress-file" accept=".json" style="display:none" />
+        </label>
+        <button class="btn btn-danger btn-sm full-width" id="btn-reset-progress">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content" id="main-content">
+
+      <!-- CURRENT QUEST -->
+      <section class="current-quest-panel" id="current-quest-panel">
+        <div class="cq-header">
+          <span class="cq-label">Current Quest</span>
+          <button class="btn btn-success btn-sm" id="btn-mark-done">Mark Current Task Done</button>
+        </div>
+        <div class="cq-body" id="cq-body">
+          <div class="cq-block" id="cq-block-name">—</div>
+          <div class="cq-task" id="cq-task-name">—</div>
+          <div class="cq-next" id="cq-next-name">Next: —</div>
+        </div>
+      </section>
+
+      <!-- STATS PANEL -->
+      <section class="stats-panel" id="stats-panel">
+        <div class="stats-grid" id="stats-grid">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <div class="filters-bar">
+        <span class="filters-label">Filter:</span>
+        <div class="filter-btns" id="filter-btns">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="not-started">Not Started</button>
+          <button class="filter-btn" data-filter="in-progress">In Progress</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="current">Current Quest</button>
+        </div>
+      </div>
+
+      <!-- ROADMAP BLOCKS -->
+      <div id="roadmap-container"></div>
+
+    </main>
+  </div>
+
+  <!-- ADMIN PANEL OVERLAY -->
+  <div class="admin-overlay" id="admin-overlay"></div>
+
+  <!-- ADMIN DRAWER -->
+  <aside class="admin-drawer" id="admin-drawer">
+    <div class="admin-header">
+      <h2 class="admin-title">Admin Panel</h2>
+      <button class="admin-close" id="btn-admin-close">✕</button>
+    </div>
+    <div class="admin-body" id="admin-body">
+      <!-- Rendered by JS -->
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
